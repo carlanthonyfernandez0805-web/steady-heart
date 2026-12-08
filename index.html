@@ -1,1 +1,671 @@
+<!doctype html>
+<!-- Steady Heart Jewelry | GoHighLevel Custom HTML/JS fragment
+     The catalogue at the end is the single place to set hostedUrl for each photo.
+     Inquiry delivery is pending. Replace the preview form with the supplied native GHL form,
+     then verify piece prefill and notifications to teamsteadylang@gmail.com. -->
+<style>
+  body:has(> #steady-heart):not(:has(> :not(#steady-heart, script, noscript))) { margin: 0; }
 
+  #steady-heart {
+    --sh-ivory: #faf7f0;
+    --sh-champagne: #c5a572;
+    --sh-pink: #eed8da;
+    --sh-white: #fff;
+    --sh-taupe: #8c7b70;
+    --sh-brown: #594b3d;
+    --sh-ink: #392c23;
+    --sh-muted: #6b5a4e;
+    --sh-line: #ddd2c3;
+    --sh-serif: Garamond, 'Hoefler Text', 'Times New Roman', serif;
+    --sh-sans: 'Segoe UI', system-ui, sans-serif;
+    position: relative;
+    background: var(--sh-ivory);
+    color: var(--sh-brown);
+    font: 400 16px/1.6 var(--sh-sans);
+    text-align: left;
+    color-scheme: light;
+  }
+
+  #steady-heart *, #steady-heart *::before, #steady-heart *::after { box-sizing: border-box; }
+  #steady-heart [hidden] { display: none !important; }
+  #steady-heart :where(h1, h2, h3, p, figure) { margin: 0; }
+  #steady-heart :where(a) { color: inherit; text-decoration: none; }
+  #steady-heart :where(button, input, select, textarea) { font: inherit; }
+  #steady-heart :where(button) { color: inherit; cursor: pointer; }
+  #steady-heart :where(img) { display: block; width: 100%; height: auto; }
+  #steady-heart :focus-visible { outline: 2px solid var(--sh-ink); outline-offset: 4px; }
+  #steady-heart :where(h1, h2, h3) {
+    color: var(--sh-ink);
+    font-family: var(--sh-serif);
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  #steady-heart .sh-wrap { width: min(100% - 2 * clamp(22px, 5.25vw, 82px), 1320px); margin-inline: auto; }
+  #steady-heart .sh-header { border-bottom: 1px solid var(--sh-line); }
+  #steady-heart .sh-header-inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 24px;
+    min-height: 88px;
+  }
+
+  #steady-heart .sh-wordmark {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    width: fit-content;
+    color: var(--sh-ink);
+    font: 400 34px/.9 var(--sh-serif);
+    letter-spacing: -.045em;
+    white-space: nowrap;
+  }
+
+  #steady-heart .sh-wordmark small {
+    margin-top: 8px;
+    padding-left: .39em;
+    font: 650 9px/1 var(--sh-sans);
+    letter-spacing: .39em;
+    text-transform: uppercase;
+  }
+
+  #steady-heart .sh-header .sh-wordmark { grid-column: 2; grid-row: 1; }
+  #steady-heart .sh-nav { grid-column: 1 / -1; grid-row: 1; display: flex; align-items: center; gap: 28px; pointer-events: none; }
+  #steady-heart .sh-nav a { pointer-events: auto; }
+  #steady-heart .sh-nav .sh-nav-contact { margin-left: auto; }
+  #steady-heart .sh-link {
+    display: inline-flex;
+    width: fit-content;
+    min-height: 44px;
+    align-items: center;
+    gap: 9px;
+    font-size: .875rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: .32em;
+    transition: color 160ms ease, text-decoration-color 160ms ease;
+  }
+  #steady-heart .sh-link:hover, #steady-heart .sh-link[aria-current='location'] {
+    color: var(--sh-ink);
+    text-decoration-color: currentColor;
+  }
+
+  #steady-heart .sh-skip {
+    position: absolute;
+    z-index: 3;
+    top: 10px;
+    left: 10px;
+    padding: 10px 15px;
+    background: var(--sh-white);
+    transform: translateY(calc(-100% - 20px));
+  }
+  #steady-heart .sh-skip:focus { transform: none; }
+
+  #steady-heart .sh-hero {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    align-items: center;
+    min-height: clamp(630px, calc(100svh - 88px), 840px);
+    padding-block: clamp(32px, 5.2vw, 76px);
+    column-gap: clamp(28px, 4.2vw, 65px);
+  }
+
+  #steady-heart .sh-kicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--sh-muted);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+  #steady-heart .sh-kicker::before { content: ''; flex: 0 0 25px; height: 1px; background: var(--sh-champagne); }
+
+  #steady-heart .sh-hero h1 {
+    margin-top: 24px;
+    font-size: clamp(3.1rem, 5.35vw, 5.25rem);
+    letter-spacing: -.06em;
+    line-height: .98;
+  }
+  #steady-heart .sh-hero h1 em { display: block; color: var(--sh-brown); font-weight: inherit; }
+  #steady-heart .sh-hero-copy > p:not(.sh-kicker) { max-width: 34ch; margin-top: 24px; color: var(--sh-muted); }
+  #steady-heart .sh-hero-copy > .sh-button { margin-top: 32px; }
+
+  #steady-heart .sh-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: fit-content;
+    min-height: 50px;
+    padding: 12px 21px;
+    border: 1px solid var(--sh-brown);
+    border-radius: 0;
+    background: var(--sh-brown);
+    color: var(--sh-white);
+    font-size: .875rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: center;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+  }
+  #steady-heart .sh-button:hover { background: var(--sh-ink); border-color: var(--sh-ink); transform: translateY(-2px); }
+  #steady-heart .sh-button:active { transform: translateY(0); }
+  #steady-heart .sh-button:disabled { background: #ebe2d7; border-color: #ebe2d7; color: var(--sh-muted); cursor: default; transform: none; }
+
+  #steady-heart .sh-hero-figure { aspect-ratio: 1 / 1; max-height: 660px; background: #354333; overflow: hidden; }
+  #steady-heart .sh-hero-figure img { height: 100%; object-fit: cover; }
+  #steady-heart .sh-hero-copy[data-enter] { animation: sh-copy-enter 650ms cubic-bezier(.22, 1, .36, 1) both; }
+  #steady-heart .sh-hero-figure[data-enter] { animation: sh-photo-enter 780ms cubic-bezier(.22, 1, .36, 1) both; }
+  @keyframes sh-copy-enter { from { opacity: 0; transform: translateY(13px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes sh-photo-enter { from { opacity: 0; } to { opacity: 1; } }
+
+  #steady-heart .sh-band { background: #f3e7e6; }
+  #steady-heart .sh-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+    gap: clamp(30px, 9vw, 140px);
+    align-items: center;
+    padding-block: clamp(46px, 7.25vw, 108px);
+  }
+  #steady-heart .sh-intro figure { aspect-ratio: 1.38; background: #e4dfd7; overflow: hidden; }
+  #steady-heart .sh-intro img { height: 100%; object-fit: cover; object-position: center 58%; }
+  #steady-heart .sh-section-title { font-size: clamp(2.85rem, 4.55vw, 4.6rem); letter-spacing: -.055em; }
+  #steady-heart .sh-intro p, #steady-heart .sh-section-head p, #steady-heart .sh-contact-intro > p {
+    max-width: 47ch;
+    margin-top: 15px;
+    color: var(--sh-muted);
+  }
+
+  #steady-heart .sh-featured, #steady-heart .sh-collection { padding-block: clamp(55px, 7vw, 108px); }
+  #steady-heart .sh-featured { background: #fffcf7; }
+  #steady-heart .sh-section-head { margin-bottom: 28px; }
+  #steady-heart .sh-featured .sh-section-head { display: flex; align-items: end; justify-content: space-between; gap: 12px 24px; }
+  #steady-heart .sh-featured .sh-section-head .sh-link { flex-shrink: 0; }
+  #steady-heart .sh-collection { border-top: 1px solid var(--sh-line); }
+
+  #steady-heart .sh-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(34px, 4vw, 58px) clamp(14px, 2vw, 28px);
+  }
+  #steady-heart .sh-card { display: flex; flex-direction: column; min-width: 0; }
+  #steady-heart .sh-photo { position: relative; aspect-ratio: 1; isolation: isolate; background: var(--sh-white); overflow: hidden; }
+  #steady-heart .sh-photo img { position: absolute; inset: 0; height: 100%; object-fit: contain; transition: opacity 200ms ease, transform 250ms ease; }
+  #steady-heart .sh-photo .sh-photo-detail { opacity: 0; pointer-events: none; }
+  #steady-heart .sh-photo[data-view='detail'] .sh-photo-detail { opacity: 1; }
+  #steady-heart .sh-photo[data-view='detail'] .sh-photo-main { opacity: 0; }
+  @media (hover: hover) and (pointer: fine) {
+    #steady-heart .sh-photo[data-view='main'] .sh-photo-main:hover + .sh-photo-detail { opacity: 1; }
+    #steady-heart .sh-photo[data-view='main'] .sh-photo-main:hover:has(+ .sh-photo-detail) { opacity: 0; }
+    #steady-heart .sh-photo:hover img { transform: scale(1.025); }
+  }
+  #steady-heart .sh-photo-toggle {
+    position: absolute;
+    right: 7px;
+    bottom: 7px;
+    min-width: 49px;
+    min-height: 44px;
+    padding: 5px 8px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  #steady-heart .sh-photo-toggle span {
+    display: block;
+    padding: 3px 6px;
+    border: 1px solid #d9cbb9;
+    background: var(--sh-ivory);
+    color: var(--sh-ink);
+    font-size: .7rem;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  #steady-heart .sh-photo-toggle:hover span { background: var(--sh-pink); }
+  #steady-heart .sh-photo-toggle:focus-visible { outline-offset: -2px; }
+  #steady-heart .sh-card h3 { margin-top: 17px; font-size: clamp(1.38rem, 2vw, 1.87rem); letter-spacing: -.035em; line-height: 1.07; }
+  #steady-heart .sh-material { margin-top: 7px; color: var(--sh-muted); font-size: .835rem; line-height: 1.5; }
+  #steady-heart .sh-card-action { display: flex; flex: 1; align-items: end; margin-top: 5px; }
+  #steady-heart .sh-card-action .sh-link { text-decoration-color: #b5a38f; }
+  #steady-heart .sh-card-action .sh-link:hover { text-decoration-color: currentColor; }
+
+  #steady-heart .sh-filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    margin-bottom: 24px;
+    padding-block: 12px;
+    border-block: 1px solid var(--sh-line);
+  }
+  #steady-heart .sh-filters { display: flex; flex-wrap: wrap; gap: 5px 8px; }
+  #steady-heart .sh-filter {
+    min-height: 44px;
+    padding: 6px 13px;
+    border: 1px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: var(--sh-brown);
+    font-size: .835rem;
+    font-weight: 600;
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+  #steady-heart .sh-filter:hover { border-color: var(--sh-champagne); }
+  #steady-heart .sh-filter[aria-pressed='true'] { background: var(--sh-pink); color: var(--sh-ink); }
+  #steady-heart .sh-count { color: var(--sh-muted); font-size: .8rem; }
+
+  #steady-heart .sh-contact { background: #f5ede6; }
+  #steady-heart .sh-contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+    gap: clamp(32px, 7.75vw, 110px);
+    align-items: start;
+    padding-block: clamp(38px, 6vw, 87px);
+  }
+  #steady-heart .sh-contact-back { margin-bottom: 16px; }
+  #steady-heart .sh-contact-intro figure { margin-top: 30px; aspect-ratio: 1.28; background: #eae2d9; }
+  #steady-heart .sh-contact-intro img { height: 100%; object-fit: cover; }
+  #steady-heart .sh-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px 16px;
+    margin: 0;
+    padding: clamp(22px, 3.25vw, 43px);
+    background: #fffcf7;
+    border: 1px solid var(--sh-line);
+  }
+  #steady-heart .sh-field { display: grid; min-width: 0; gap: 6px; }
+  #steady-heart .sh-field-wide, #steady-heart .sh-form-note, #steady-heart .sh-form .sh-button { grid-column: 1 / -1; }
+  #steady-heart .sh-field label { color: var(--sh-ink); font-weight: 600; font-size: .875rem; }
+  #steady-heart .sh-field label span { color: var(--sh-muted); font-weight: 400; }
+  #steady-heart .sh-field :is(input, select, textarea) {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 8px 10px;
+    border: 1px solid #bcae9e;
+    border-radius: 0;
+    background: var(--sh-white);
+    color: var(--sh-ink);
+  }
+  #steady-heart .sh-field textarea { min-height: 118px; resize: vertical; }
+  #steady-heart .sh-form-note { padding: 11px 13px; background: #f3e7e6; color: var(--sh-brown); font-size: .835rem; }
+  #steady-heart .sh-form-note strong { color: var(--sh-ink); }
+
+  #steady-heart .sh-footer { border-top: 1px solid var(--sh-line); }
+  #steady-heart .sh-footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 116px; padding-block: 20px; }
+  #steady-heart .sh-footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 24px; }
+
+  @media (max-width: 1050px) {
+    #steady-heart .sh-hero { min-height: 0; padding-block: clamp(44px, 7vw, 76px); }
+    #steady-heart .sh-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    #steady-heart .sh-header-inner { grid-template-columns: 1fr; gap: 7px; min-height: 0; padding-top: 17px; }
+    #steady-heart .sh-header .sh-wordmark { grid-column: 1; grid-row: 1; justify-self: center; }
+    #steady-heart .sh-nav { grid-column: 1; grid-row: 2; justify-content: center; gap: 24px; }
+    #steady-heart .sh-nav .sh-nav-contact { margin-left: 0; }
+    #steady-heart .sh-hero { grid-template-columns: 1fr; gap: 31px; padding-block: 42px 26px; }
+    #steady-heart .sh-hero h1 { margin-top: 17px; font-size: clamp(3.05rem, 9.75vw, 4.8rem); }
+    #steady-heart .sh-hero-copy > p:not(.sh-kicker) { margin-top: 16px; }
+    #steady-heart .sh-hero-copy > .sh-button { margin-top: 23px; }
+    #steady-heart .sh-hero-figure { aspect-ratio: 1.13; }
+    #steady-heart .sh-intro, #steady-heart .sh-contact-layout { grid-template-columns: 1fr; }
+    #steady-heart .sh-intro figure { grid-row: 2; }
+    #steady-heart .sh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #steady-heart .sh-contact-intro figure { display: none; }
+  }
+  @media (max-width: 520px) {
+    #steady-heart .sh-featured .sh-section-head { display: block; }
+    #steady-heart .sh-featured .sh-section-head .sh-link { margin-top: 5px; }
+    #steady-heart .sh-filter { padding-inline: 9px; }
+    #steady-heart .sh-card h3 { margin-top: 12px; }
+    #steady-heart .sh-card .sh-material { font-size: .78rem; }
+    #steady-heart .sh-form { grid-template-columns: 1fr; }
+    #steady-heart .sh-footer-inner { align-items: flex-start; flex-direction: column; }
+  }
+  @media (max-width: 355px) {
+    #steady-heart .sh-grid { grid-template-columns: 1fr; }
+    #steady-heart .sh-hero h1 { font-size: 2.75rem; }
+    #steady-heart .sh-nav { gap: 17px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #steady-heart *, #steady-heart *::before, #steady-heart *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<div id="steady-heart" lang="en">
+  <a class="sh-skip" href="#sh-main">Skip to content</a>
+  <header class="sh-header" id="home">
+    <div class="sh-wrap sh-header-inner">
+      <a class="sh-wordmark" href="#home" aria-label="Steady Heart Jewelry home">Steady Heart <small>Jewelry</small></a>
+      <nav class="sh-nav" aria-label="Main navigation">
+        <a class="sh-link" href="#home" aria-current="location">Home</a>
+        <a class="sh-link" href="#collection">Collection</a>
+        <a class="sh-link sh-nav-contact" href="#contact">Contact Us <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="sh-main" tabindex="-1">
+    <div data-home-view>
+      <section class="sh-wrap sh-hero" aria-labelledby="sh-heading">
+        <div class="sh-hero-copy" data-enter>
+          <p class="sh-kicker">Nature-inspired jewelry</p>
+          <h1 id="sh-heading">Wear What Your <em>Heart Holds Dear.</em></h1>
+          <p>Earrings, rings, necklaces and brooches inspired by the small details of the natural world.</p>
+          <a class="sh-button" href="#collection">Explore Our Collection <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="sh-hero-figure" data-enter>
+          <img data-editorial-photo="morning-dew-earring" data-photo-index="1" alt="Morning Dew earrings hanging from a branch against dark green leaves" fetchpriority="high">
+        </figure>
+      </section>
+
+      <section class="sh-band" aria-labelledby="sh-about-heading">
+        <div class="sh-wrap sh-intro">
+          <figure>
+            <img data-editorial-photo="bird-on-branch-pendant" data-photo-index="1" alt="Bird on Branch Pendant among pale blossoms" loading="lazy" decoding="async">
+          </figure>
+          <div>
+            <h2 class="sh-section-title" id="sh-about-heading">A little closer<br>to nature.</h2>
+            <p>A bird on a branch, a leaf after rain, a bee in a blossom. Steady Heart Jewelry brings these little details into pieces you can wear close or give to someone dear.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sh-featured" aria-labelledby="sh-featured-heading">
+        <div class="sh-wrap">
+          <div class="sh-section-head">
+            <h2 class="sh-section-title" id="sh-featured-heading">Featured pieces</h2>
+            <a class="sh-link" href="#collection">View the full collection <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="sh-grid" id="sh-featured-grid"></div>
+        </div>
+      </section>
+
+      <section class="sh-collection" id="collection" aria-labelledby="sh-collection-heading">
+        <div class="sh-wrap">
+          <div class="sh-section-head">
+            <h2 class="sh-section-title" id="sh-collection-heading" tabindex="-1">The collection</h2>
+            <p>Ask us about availability, finishes or sizing for any piece.</p>
+          </div>
+          <div class="sh-filter-bar">
+            <div class="sh-filters" role="group" aria-label="Filter by jewelry category">
+              <button class="sh-filter" type="button" data-category="" aria-pressed="true">All jewelry</button>
+              <button class="sh-filter" type="button" data-category="Earrings" aria-pressed="false">Earrings</button>
+              <button class="sh-filter" type="button" data-category="Rings" aria-pressed="false">Rings</button>
+              <button class="sh-filter" type="button" data-category="Necklaces &amp; Pendants" aria-pressed="false">Necklaces &amp; Pendants</button>
+              <button class="sh-filter" type="button" data-category="Brooches" aria-pressed="false">Brooches</button>
+            </div>
+            <p class="sh-count" id="sh-result-count" role="status"></p>
+          </div>
+          <div class="sh-grid" id="sh-catalogue-grid"></div>
+          <noscript><p>Enable JavaScript to browse the jewelry catalogue.</p></noscript>
+        </div>
+      </section>
+    </div>
+
+    <section class="sh-contact" id="contact" aria-labelledby="sh-contact-heading" data-contact-view hidden>
+      <div class="sh-wrap sh-contact-layout">
+        <div class="sh-contact-intro">
+          <a class="sh-link sh-contact-back" href="#collection"><span aria-hidden="true">←</span> Back to the collection</a>
+          <h1 class="sh-section-title" id="sh-contact-heading" tabindex="-1">Contact us</h1>
+          <p>Have a question about a piece? Ask about its availability, size or finish, or tell us what you’re looking for.</p>
+          <figure>
+            <img data-editorial-photo="nerissa-paraiba-tourmaline-pendant-necklace" data-photo-index="1" alt="Blue Rectangular Pendant Necklace resting on stone" loading="lazy" decoding="async">
+          </figure>
+        </div>
+
+        <!-- Preview only. Set up the native GHL inquiry form and its email notification here when supplied. -->
+        <form class="sh-form" id="sh-inquiry-preview" aria-describedby="sh-form-status">
+          <p class="sh-form-note" id="sh-form-status"><strong>Preview form.</strong> Sending is unavailable until the inquiry form is connected.</p>
+          <div class="sh-field">
+            <label for="sh-inquiry-name">Full name</label>
+            <input id="sh-inquiry-name" name="fullName" autocomplete="name" required>
+          </div>
+          <div class="sh-field">
+            <label for="sh-inquiry-email">Email</label>
+            <input id="sh-inquiry-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="sh-field sh-field-wide">
+            <label for="sh-inquiry-phone">Phone <span>(optional)</span></label>
+            <input id="sh-inquiry-phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+          <div class="sh-field sh-field-wide">
+            <label for="sh-inquiry-piece">Selected jewelry piece <span>(optional)</span></label>
+            <select id="sh-inquiry-piece" name="piece">
+              <option value="">Choose a piece</option>
+            </select>
+          </div>
+          <div class="sh-field sh-field-wide">
+            <label for="sh-inquiry-message">Questions or message</label>
+            <textarea id="sh-inquiry-message" name="message" rows="4" required></textarea>
+          </div>
+          <button class="sh-button" type="submit" disabled>Send inquiry</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sh-footer">
+    <div class="sh-wrap sh-footer-inner">
+      <a class="sh-wordmark" href="#home" aria-label="Steady Heart Jewelry home">Steady Heart <small>Jewelry</small></a>
+      <nav aria-label="Footer navigation">
+        <a class="sh-link" href="#collection">Collection</a>
+        <a class="sh-link" href="#contact">Contact Us <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </footer>
+
+  <template id="sh-card-template">
+    <article class="sh-card">
+      <div class="sh-photo" data-view="main">
+        <img class="sh-photo-main" loading="lazy" decoding="async" alt="">
+        <img class="sh-photo-detail" loading="lazy" decoding="async" alt="" aria-hidden="true" hidden>
+        <button class="sh-photo-toggle" type="button" hidden><span aria-hidden="true">1 / 2</span></button>
+      </div>
+      <h3></h3>
+      <p class="sh-material" hidden></p>
+      <div class="sh-card-action">
+        <a class="sh-link" href="#contact">Contact Us <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+  </template>
+
+  <!-- Public catalogue fields only. For media, hostedUrl takes precedence over localPath. -->
+  <script id="sh-catalogue-data" type="application/json">
+  [
+    {"id": "a-new-beginning-pendant-necklace", "name": "A New Beginning Pendant Necklace", "category": "Necklaces & Pendants", "material": "", "images": [{"localPath": "assets/jewelry/a-new-beginning-pendant-necklace-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/a-new-beginning-pendant-necklace-detail.webp", "hostedUrl": ""}]},
+    {"id": "acanthus-leaf-earring", "name": "Acanthus Leaf Earring", "category": "Earrings", "material": "Sterling silver", "images": [{"localPath": "assets/jewelry/acanthus-leaf-earring-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/acanthus-leaf-earring-detail.webp", "hostedUrl": ""}]},
+    {"id": "aquamarine-butterfly-ring", "name": "Aquamarine Butterfly Ring", "category": "Rings", "material": "Sterling silver with aquamarine", "images": [{"localPath": "assets/jewelry/aquamarine-butterfly-ring-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/aquamarine-butterfly-ring-detail.webp", "hostedUrl": ""}]},
+    {"id": "aquamarine-butterfly-stud-earring", "name": "Aquamarine Butterfly Stud Earring", "category": "Earrings", "material": "Sterling silver with aquamarine", "images": [{"localPath": "assets/jewelry/aquamarine-butterfly-stud-earring-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/aquamarine-butterfly-stud-earring-detail.webp", "hostedUrl": ""}]},
+    {"id": "bee-kisses-rose-ring", "name": "Bee Kisses Rose Ring", "category": "Rings", "material": "White ceramic, pink mother-of-pearl and gold-plated silver", "images": [{"localPath": "assets/jewelry/bee-kisses-rose-ring-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/bee-kisses-rose-ring-detail.webp", "hostedUrl": ""}]},
+    {"id": "big-peony-flower-stud-earrings", "name": "Big Peony Flower Stud Earrings", "category": "Earrings", "material": "", "images": [{"localPath": "assets/jewelry/big-peony-flower-stud-earrings-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/big-peony-flower-stud-earrings-detail.webp", "hostedUrl": ""}]},
+    {"id": "bird-on-branch-pendant", "name": "Bird on Branch Pendant", "category": "Necklaces & Pendants", "material": "Sterling silver with 18K gold-plated accents", "images": [{"localPath": "assets/jewelry/bird-on-branch-pendant-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/bird-on-branch-pendant-detail.webp", "hostedUrl": ""}]},
+    {"id": "blue-mountain-earring", "name": "Blue Mountain Earring", "category": "Earrings", "material": "Sterling silver with aquamarine", "images": [{"localPath": "assets/jewelry/blue-mountain-earring-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/blue-mountain-earring-detail.webp", "hostedUrl": ""}]},
+    {"id": "blue-mountain-pendant", "name": "Blue Mountain Pendant", "category": "Necklaces & Pendants", "material": "Sterling silver", "images": [{"localPath": "assets/jewelry/blue-mountain-pendant-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/blue-mountain-pendant-detail.webp", "hostedUrl": ""}]},
+    {"id": "butterfly-garden-flower-pendant", "name": "Butterfly Garden Flower Pendant", "category": "Necklaces & Pendants", "material": "Sterling silver with 18K gold-plated accents", "images": [{"localPath": "assets/jewelry/butterfly-garden-flower-pendant-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/butterfly-garden-flower-pendant-detail.webp", "hostedUrl": ""}]},
+    {"id": "butterfly-stud-earring", "name": "Butterfly Stud Earring", "category": "Earrings", "material": "Sterling silver", "images": [{"localPath": "assets/jewelry/butterfly-stud-earring-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/butterfly-stud-earring-detail.webp", "hostedUrl": ""}]},
+    {"id": "cloud-tassel-earring", "name": "Cloud Tassel Earring", "category": "Earrings", "material": "Sterling silver", "images": [{"localPath": "assets/jewelry/cloud-tassel-earring-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/cloud-tassel-earring-detail.webp", "hostedUrl": ""}]},
+    {"id": "dachshund-dog-and-bone-pendant", "name": "Dachshund Dog and Bone Pendant", "category": "Necklaces & Pendants", "material": "Sterling silver", "images": [{"localPath": "assets/jewelry/dachshund-dog-and-bone-pendant-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/dachshund-dog-and-bone-pendant-detail.webp", "hostedUrl": ""}]},
+    {"id": "flying-dachshund-earring", "name": "Flying Dachshund Earring", "category": "Earrings", "material": "Sterling silver", "images": [{"localPath": "assets/jewelry/flying-dachshund-earring-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/flying-dachshund-earring-detail.webp", "hostedUrl": ""}]},
+    {"id": "fresh-blooming-flower-necklace", "name": "Fresh Blooming Flower Necklace", "category": "Necklaces & Pendants", "material": "Sterling silver", "images": [{"localPath": "assets/jewelry/fresh-blooming-flower-necklace-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/fresh-blooming-flower-necklace-detail.webp", "hostedUrl": ""}]},
+    {"id": "honeycomb-pendant", "name": "Honeycomb Pendant", "category": "Necklaces & Pendants", "material": "Sterling silver with 18K gold-plated accents", "images": [{"localPath": "assets/jewelry/honeycomb-pendant-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/honeycomb-pendant-detail.webp", "hostedUrl": ""}]},
+    {"id": "kiss-from-a-bee-stud", "name": "Kiss From a Bee Stud", "category": "Earrings", "material": "Ceramic with gold-plated silver bee accents", "images": [{"localPath": "assets/jewelry/kiss-from-a-bee-stud-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/kiss-from-a-bee-stud-detail.webp", "hostedUrl": ""}]},
+    {"id": "lovely-knot-tassel-earrings", "name": "Lovely Knot Tassel Earrings", "category": "Earrings", "material": "Sterling silver", "images": [{"localPath": "assets/jewelry/lovely-knot-tassel-earrings-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/lovely-knot-tassel-earrings-detail.webp", "hostedUrl": ""}]},
+    {"id": "lovely-knot-tassel-pendant", "name": "Lovely Knot Tassel Pendant", "category": "Necklaces & Pendants", "material": "Sterling silver", "images": [{"localPath": "assets/jewelry/lovely-knot-tassel-pendant-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/lovely-knot-tassel-pendant-detail.webp", "hostedUrl": ""}]},
+    {"id": "lovely-knot-tassel-ring", "name": "Lovely Knot Tassel Ring", "category": "Rings", "material": "Sterling silver", "images": [{"localPath": "assets/jewelry/lovely-knot-tassel-ring-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/lovely-knot-tassel-ring-detail.webp", "hostedUrl": ""}]},
+    {"id": "lovely-penguin-necklace", "name": "Lovely Penguin Necklace", "category": "Necklaces & Pendants", "material": "Sterling silver with agate", "images": [{"localPath": "assets/jewelry/lovely-penguin-necklace-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/lovely-penguin-necklace-detail.webp", "hostedUrl": ""}]},
+    {"id": "monstera-leaf-pendant", "name": "Monstera Leaf Pendant", "category": "Necklaces & Pendants", "material": "Sterling silver", "images": [{"localPath": "assets/jewelry/monstera-leaf-pendant-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/monstera-leaf-pendant-detail.webp", "hostedUrl": ""}]},
+    {"id": "moonstone-ring", "name": "Gold-Tone Floral Ring", "category": "Rings", "material": "", "images": [{"localPath": "assets/jewelry/moonstone-ring-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/moonstone-ring-detail.webp", "hostedUrl": ""}]},
+    {"id": "morning-dew-earring", "name": "Morning Dew Earring", "category": "Earrings", "material": "Sterling silver with freshwater pearls", "images": [{"localPath": "assets/jewelry/morning-dew-earring-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/morning-dew-earring-detail.webp", "hostedUrl": ""}]},
+    {"id": "nerissa-paraiba-tourmaline-pendant-necklace", "name": "Blue Rectangular Pendant Necklace", "category": "Necklaces & Pendants", "material": "", "images": [{"localPath": "assets/jewelry/nerissa-paraiba-tourmaline-pendant-necklace-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/nerissa-paraiba-tourmaline-pendant-necklace-detail.webp", "hostedUrl": ""}]},
+    {"id": "olives-earring", "name": "Olives Earring", "category": "Earrings", "material": "Sterling silver with 18K gold-plated accents", "images": [{"localPath": "assets/jewelry/olives-earring-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/olives-earring-detail.webp", "hostedUrl": ""}]},
+    {"id": "olives-pendant", "name": "Olives Pendant", "category": "Necklaces & Pendants", "material": "Sterling silver with gold-plated accents", "images": [{"localPath": "assets/jewelry/olives-pendant-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/olives-pendant-detail.webp", "hostedUrl": ""}]},
+    {"id": "pearl-leaf-stud-earrings", "name": "Pearl Leaf Stud Earrings", "category": "Earrings", "material": "Sterling silver with freshwater pearls", "images": [{"localPath": "assets/jewelry/pearl-leaf-stud-earrings-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/pearl-leaf-stud-earrings-detail.webp", "hostedUrl": ""}]},
+    {"id": "sailboat-necklace", "name": "Sailboat Necklace", "category": "Necklaces & Pendants", "material": "Sterling silver with 18K gold-plated accents", "images": [{"localPath": "assets/jewelry/sailboat-necklace-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/sailboat-necklace-detail.webp", "hostedUrl": ""}]},
+    {"id": "spring-leaf-brooch", "name": "Spring Leaf Brooch", "category": "Brooches", "material": "Sterling silver, gold-plated accents and green aventurine", "images": [{"localPath": "assets/jewelry/spring-leaf-brooch-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/spring-leaf-brooch-detail.webp", "hostedUrl": ""}]},
+    {"id": "spring-in-the-air-ring", "name": "Spring in the Air Ring", "category": "Rings", "material": "Sterling silver with green aventurine", "images": [{"localPath": "assets/jewelry/spring-in-the-air-ring-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/spring-in-the-air-ring-detail.webp", "hostedUrl": ""}]},
+    {"id": "sunrise-moment-bird-earring", "name": "Sunrise Moment Bird Earring", "category": "Earrings", "material": "Sterling silver with 18K gold-plated accents", "images": [{"localPath": "assets/jewelry/sunrise-moment-bird-earring-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/sunrise-moment-bird-earring-detail.webp", "hostedUrl": ""}]},
+    {"id": "sunrise-moment-bird-necklace", "name": "Sunrise Moment Bird Necklace", "category": "Necklaces & Pendants", "material": "Sterling silver", "images": [{"localPath": "assets/jewelry/sunrise-moment-bird-necklace-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/sunrise-moment-bird-necklace-detail.webp", "hostedUrl": ""}]},
+    {"id": "swallow-stud-earrings", "name": "Swallow Stud Earrings", "category": "Earrings", "material": "Sterling silver", "images": [{"localPath": "assets/jewelry/swallow-stud-earrings-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/swallow-stud-earrings-detail.webp", "hostedUrl": ""}]},
+    {"id": "swallow-willow-necklace", "name": "Swallow Willow Necklace", "category": "Necklaces & Pendants", "material": "Sterling silver", "images": [{"localPath": "assets/jewelry/swallow-willow-necklace-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/swallow-willow-necklace-detail.webp", "hostedUrl": ""}]},
+    {"id": "swallow-and-willow-in-spring-wind-earrings", "name": "Swallow and Willow in Spring Wind Earrings", "category": "Earrings", "material": "Sterling silver", "images": [{"localPath": "assets/jewelry/swallow-and-willow-in-spring-wind-earrings-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/swallow-and-willow-in-spring-wind-earrings-detail.webp", "hostedUrl": ""}]},
+    {"id": "underwater-world-whale-necklace", "name": "Underwater World Whale Necklace", "category": "Necklaces & Pendants", "material": "", "images": [{"localPath": "assets/jewelry/underwater-world-whale-necklace-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/underwater-world-whale-necklace-detail.webp", "hostedUrl": ""}]},
+    {"id": "vintage-bee-stud", "name": "Vintage Bee Stud", "category": "Earrings", "material": "", "images": [{"localPath": "assets/jewelry/vintage-bee-stud-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/vintage-bee-stud-detail.webp", "hostedUrl": ""}]},
+    {"id": "whale-earring", "name": "Whale Earring", "category": "Earrings", "material": "Sterling silver", "images": [{"localPath": "assets/jewelry/whale-earring-main.webp", "hostedUrl": ""}, {"localPath": "assets/jewelry/whale-earring-detail.webp", "hostedUrl": ""}]}
+  ]
+  </script>
+</div>
+
+<script>
+  (() => {
+    const site = document.getElementById('steady-heart');
+    if (!site || site.dataset.ready) return;
+
+    if (!document.title) document.title = 'Steady Heart Jewelry';
+    if (!document.documentElement.lang && site.parentElement === document.body) document.documentElement.lang = 'en';
+    if (!document.querySelector('meta[name="viewport"]')) {
+      const viewport = document.createElement('meta');
+      viewport.name = 'viewport';
+      viewport.content = 'width=device-width, initial-scale=1';
+      document.head.append(viewport);
+    }
+
+    const catalogue = JSON.parse(site.querySelector('#sh-catalogue-data').textContent).map(product => ({
+      ...product,
+      slug: product.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+    }));
+    const products = new Map(catalogue.map(product => [product.id, product]));
+    const productSlugs = new Set(catalogue.map(product => product.slug));
+    const featured = ['pearl-leaf-stud-earrings', 'spring-in-the-air-ring', 'olives-pendant', 'spring-leaf-brooch'];
+    const imageUrl = image => image.hostedUrl || image.localPath;
+    const home = site.querySelector('[data-home-view]');
+    const contact = site.querySelector('[data-contact-view]');
+    const header = site.querySelector('.sh-header');
+    const main = site.querySelector('#sh-main');
+    const contactHeading = site.querySelector('#sh-contact-heading');
+    const collectionHeading = site.querySelector('#sh-collection-heading');
+    const piece = site.querySelector('#sh-inquiry-piece');
+    const previewForm = site.querySelector('#sh-inquiry-preview');
+    const cardTemplate = site.querySelector('#sh-card-template');
+    const filters = [...site.querySelectorAll('.sh-filter')];
+    const navLinks = site.querySelectorAll('.sh-nav a');
+
+    site.querySelectorAll('[data-editorial-photo]').forEach(image => {
+      const product = products.get(image.dataset.editorialPhoto);
+      image.src = imageUrl(product.images[Number(image.dataset.photoIndex)]);
+    });
+
+    function makeCard(product) {
+      const card = cardTemplate.content.firstElementChild.cloneNode(true);
+      const mainImage = card.querySelector('.sh-photo-main');
+      const detail = card.querySelector('.sh-photo-detail');
+      const photo = card.querySelector('.sh-photo');
+      const toggle = card.querySelector('.sh-photo-toggle');
+      const material = card.querySelector('.sh-material');
+      const inquiry = card.querySelector('.sh-card-action a');
+
+      card.dataset.product = product.slug;
+      card.querySelector('h3').textContent = product.name;
+      mainImage.alt = product.name;
+      mainImage.src = imageUrl(product.images[0]);
+      inquiry.href = `#contact/${product.slug}`;
+      inquiry.setAttribute('aria-label', `Contact Us about ${product.name}`);
+
+      if (product.material) {
+        material.textContent = product.material;
+        material.hidden = false;
+      }
+
+      if (product.images[1]) {
+        detail.alt = `${product.name}, another view`;
+        detail.src = imageUrl(product.images[1]);
+        detail.hidden = false;
+        toggle.hidden = false;
+        toggle.setAttribute('aria-label', `Show second photo of ${product.name}`);
+        toggle.addEventListener('click', () => {
+          const showDetail = photo.dataset.view === 'main';
+          photo.dataset.view = showDetail ? 'detail' : 'main';
+          mainImage.setAttribute('aria-hidden', String(showDetail));
+          detail.setAttribute('aria-hidden', String(!showDetail));
+          toggle.setAttribute('aria-label', `Show ${showDetail ? 'first' : 'second'} photo of ${product.name}`);
+          toggle.firstElementChild.textContent = showDetail ? '2 / 2' : '1 / 2';
+        });
+      }
+
+      return card;
+    }
+
+    const catalogueCards = catalogue.map(product => ({ product, card: makeCard(product) }));
+    site.querySelector('#sh-catalogue-grid').append(...catalogueCards.map(entry => entry.card));
+    site.querySelector('#sh-featured-grid').append(...featured.map(id => makeCard(products.get(id))));
+
+    if (piece) piece.append(...catalogue.map(product => new Option(product.name, product.slug)));
+    if (previewForm) previewForm.addEventListener('submit', event => event.preventDefault());
+
+    const resultCount = site.querySelector('#sh-result-count');
+
+    function filterCatalogue(category) {
+      let visibleCount = 0;
+      for (const { product, card } of catalogueCards) {
+        const matches = !category || product.category === category;
+        card.hidden = !matches;
+        if (matches) visibleCount++;
+      }
+      filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter.dataset.category === category)));
+      resultCount.textContent = visibleCount === 1 ? '1 design' : `${visibleCount} designs`;
+    }
+
+    filters.forEach(filter => filter.addEventListener('click', () => filterCatalogue(filter.dataset.category)));
+    filterCatalogue('');
+
+    function updateView(moveFocus) {
+      const hash = window.location.hash;
+      const isContact = hash === '#contact' || hash.startsWith('#contact/');
+      const wasContact = !contact.hidden;
+      home.hidden = isContact;
+      contact.hidden = !isContact;
+
+      const active = isContact ? '#contact' : hash === '#collection' ? '#collection' : '#home';
+      navLinks.forEach(link => {
+        if (link.hash === active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+
+      if (isContact) {
+        const id = hash.slice('#contact/'.length);
+        if (piece && hash.startsWith('#contact/')) piece.value = productSlugs.has(id) ? id : '';
+        if (moveFocus) contactHeading.focus({ preventScroll: true });
+        header.scrollIntoView({ block: 'start' });
+      } else if (hash === '#collection') {
+        if (moveFocus) collectionHeading.focus({ preventScroll: true });
+        collectionHeading.closest('section').scrollIntoView({ block: 'start' });
+      } else if (hash === '#sh-main' && moveFocus) {
+        main.focus();
+      } else if (wasContact || hash === '#home') {
+        header.scrollIntoView({ block: 'start' });
+      }
+    }
+
+    window.addEventListener('hashchange', () => updateView(true));
+    site.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || event.defaultPrevented ||
+          event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      if (link.hash === window.location.hash) updateView(true);
+      else window.location.hash = link.hash;
+    });
+
+    site.dataset.ready = 'true';
+    updateView(false);
+  })();
+</script>
