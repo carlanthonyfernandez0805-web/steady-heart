@@ -1578,6 +1578,34 @@
     text-align: center !important;
   }
 }
+
+/* Mobile catalogue simplification */
+@media (max-width:820px) {
+  #steady-heart .sh-card :is(.sh-photo-caption,.sh-material,.sh-price-note,.sh-card-inquire) {display:none!important;}
+  #steady-heart .sh-card h3 {margin-top:10px;}
+  #steady-heart .sh-card .sh-price {margin-top:5px;}
+  #steady-heart .sh-card .sh-card-action {margin-top:8px;}
+  #steady-heart .sh-card .sh-card-action .sh-card-detail {justify-content:center!important;text-align:center!important;}
+  #steady-heart .sh-gallery-arrow,
+  #steady-heart .sh-gallery-arrow:hover,
+  #steady-heart .sh-gallery-arrow:active,
+  #steady-heart .sh-gallery-arrow:focus-visible {
+    background:transparent!important;border:0!important;box-shadow:none!important;
+    color:#191619!important;border-radius:0!important;
+    width:44px;height:44px;font-size:26px;
+    text-shadow:0 0 4px #fff,0 0 2px #fff;
+  }
+  #steady-heart .sh-gallery-prev {left:0;}
+  #steady-heart .sh-gallery-next {right:0;}
+}
+
+/* Mobile collection filters: four balanced tabs, full-width necklace tab. */
+@media (max-width: 820px) {
+  #steady-heart .sh-filters { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; width:100%; }
+  #steady-heart .sh-filter { min-width:0; padding:8px 2px; text-align:center; font-size:clamp(10px,3.3vw,13px); }
+  #steady-heart .sh-filter[data-category="Brooches"] { grid-column:4; grid-row:1; }
+  #steady-heart .sh-filter[data-category="Necklaces & Pendants"] { grid-column:1 / -1; grid-row:2; }
+}
 </style>
 </head><body>
 
