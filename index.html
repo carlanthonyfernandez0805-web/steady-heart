@@ -1719,7 +1719,7 @@
 
         <!-- Inquiry forms open a mail draft. Replace with a backend/GHL form for direct website delivery. -->
         <form class="sh-form" id="sh-inquiry-preview" aria-describedby="sh-form-status">
-          <p class="sh-form-note" id="sh-form-status">Your inquiry opens in your email app, ready to send. You can also email <a href="mailto:info@lsdcleaners.ca">info@lsdcleaners.ca</a> directly.</p>
+          <p class="sh-form-note" id="sh-form-status">Your inquiry opens in your email app, ready to send. You can also email <a href="mailto:teamsteadylang@gmail.com">teamsteadylang@gmail.com</a> directly.</p>
           <div class="sh-field">
             <label for="sh-inquiry-name">Full name</label>
             <input id="sh-inquiry-name" name="fullName" autocomplete="name" maxlength="100" required>
@@ -1748,7 +1748,7 @@
     </section>
   </main>
 
-  <footer class="sh-footer"><div class="sh-wrap sh-footer-inner"><div class="sh-footer-brand"><a class="sh-wordmark" href="#home" aria-label="Steady Heart Jewelry home"><span class="sh-logo-mark" aria-hidden="true"><b>S</b><i>H</i></span><span class="sh-logo-name">Steady Heart<small>Jewelry</small></span></a><p>Wear what your heart holds dear.</p><a class="sh-footer-email" href="mailto:info@lsdcleaners.ca">info@lsdcleaners.ca</a></div><nav class="sh-footer-column" aria-label="Jewelry categories"><h3>Explore</h3><a href="#collection/earrings">Earrings</a><a href="#collection/necklaces">Necklaces</a><a href="#collection/rings">Rings</a><a href="#collection/brooches">Brooches</a></nav><nav class="sh-footer-column" aria-label="About Steady Heart"><h3>Steady Heart</h3><a href="#home">Home</a><a href="#collection">All jewelry</a><a href="#contact">Contact us</a></nav><div class="sh-footer-column"><h3>Have a question?</h3><p>For availability, sizing or help choosing a piece, get in touch.</p><a class="sh-footer-cta" href="#contact">Send an inquiry <span aria-hidden="true">→</span></a></div></div><div class="sh-wrap sh-footer-bottom"><span>© <span id="sh-year">2026</span> Steady Heart Jewelry</span><span>All prices in CAD</span></div></footer>
+  <footer class="sh-footer"><div class="sh-wrap sh-footer-inner"><div class="sh-footer-brand"><a class="sh-wordmark" href="#home" aria-label="Steady Heart Jewelry home"><span class="sh-logo-mark" aria-hidden="true"><b>S</b><i>H</i></span><span class="sh-logo-name">Steady Heart<small>Jewelry</small></span></a><p>Wear what your heart holds dear.</p><a class="sh-footer-email" href="mailto:teamsteadylang@gmail.com">teamsteadylang@gmail.com</a></div><nav class="sh-footer-column" aria-label="Jewelry categories"><h3>Explore</h3><a href="#collection/earrings">Earrings</a><a href="#collection/necklaces">Necklaces</a><a href="#collection/rings">Rings</a><a href="#collection/brooches">Brooches</a></nav><nav class="sh-footer-column" aria-label="About Steady Heart"><h3>Steady Heart</h3><a href="#home">Home</a><a href="#collection">All jewelry</a><a href="#contact">Contact us</a></nav><div class="sh-footer-column"><h3>Have a question?</h3><p>For availability, sizing or help choosing a piece, get in touch.</p><a class="sh-footer-cta" href="#contact">Send an inquiry <span aria-hidden="true">→</span></a></div></div><div class="sh-wrap sh-footer-bottom"><span>© <span id="sh-year">2026</span> Steady Heart Jewelry</span><span>All prices in CAD</span></div></footer>
 
   <template id="sh-card-template">
     <article class="sh-card">
@@ -1762,7 +1762,7 @@
       <p class="sh-material" hidden></p>
       <p class="sh-price"></p>
       <p class="sh-price-note" hidden></p>
-      <div class="sh-card-action"><a class="sh-link sh-card-detail" href="#collection">View details <span aria-hidden="true">→</span></a><a class="sh-link sh-card-inquire" href="#contact">Contact Us <span aria-hidden="true">↗</span></a></div>
+      <div class="sh-card-action"><a class="sh-link sh-card-detail" href="#collection">Contact Us <span aria-hidden="true">↗</span></a></div>
     </article>
   </template>
   <dialog class="sh-lightbox" aria-labelledby="sh-lightbox-title">
@@ -1856,7 +1856,6 @@
       const label = card.querySelector('.sh-photo-label');
       const count = card.querySelector('.sh-photo-count');
       const material = card.querySelector('.sh-material');
-      const inquiry = card.querySelector('.sh-card-inquire');
       const detail = card.querySelector('.sh-card-detail');
       const titleLink = card.querySelector('.sh-product-title-link');
       let index=0;
@@ -1874,13 +1873,11 @@
       card.dataset.product=product.slug;
       titleLink.textContent=product.name;
       const detailHref='#product/'+product.slug;
-      titleLink.href=detailHref;open.href=detailHref;detail.href=detailHref;
-      detail.setAttribute('aria-label','View details for '+product.name);
+      titleLink.href=detailHref;open.href=detailHref;detail.href='#contact/'+product.slug;
+      detail.setAttribute('aria-label','Contact Us about '+product.name);
       card.querySelector('.sh-price').textContent=product.price;
       const priceNote=card.querySelector('.sh-price-note');
       if (product.priceNote) { priceNote.textContent=product.priceNote; priceNote.hidden=false; }
-      inquiry.href='#contact/'+product.slug;
-      inquiry.setAttribute('aria-label','Contact Us about '+product.name);
       if(product.material) { material.textContent=product.material; material.hidden=false; }
       card.querySelector('.sh-gallery-prev').setAttribute('aria-label','Previous photo: '+product.name);
       card.querySelector('.sh-gallery-next').setAttribute('aria-label','Next photo: '+product.name);
@@ -1906,7 +1903,7 @@
       const selected = catalogue.find(p=>p.slug===values.get('piece'));
       const subject = selected ? 'Steady Heart inquiry — '+selected.name : 'Steady Heart Jewelry inquiry';
       const body = 'Full name: '+values.get('fullName')+'\nEmail: '+values.get('email')+'\nPhone: '+(values.get('phone')||'Not provided')+'\nSelected piece: '+(selected?.name||'Not selected')+'\n\nMessage:\n'+values.get('message');
-      window.location.href='mailto:info@lsdcleaners.ca?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+      window.location.href='mailto:teamsteadylang@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
     });
 
     const resultCount = site.querySelector('#sh-result-count');
