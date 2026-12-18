@@ -1718,11 +1718,11 @@
         </div>
 
         <!-- Inquiry forms open a mail draft. Replace with a backend/GHL form for direct website delivery. -->
-        <form class="sh-form" id="sh-inquiry-preview" aria-describedby="sh-form-status">
-          <p class="sh-form-note" id="sh-form-status">Your inquiry opens in your email app, ready to send. You can also email <a href="mailto:teamsteadylang@gmail.com">teamsteadylang@gmail.com</a> directly.</p>
+        <form class="sh-form" id="shj-contact-form" aria-describedby="sh-form-status">
+          <p class="sh-form-note" id="sh-form-status" role="status" aria-live="polite">Complete the form to inquire about your selected piece. You can also email <a href="mailto:teamsteadylang@gmail.com">teamsteadylang@gmail.com</a> directly.</p>
           <div class="sh-field">
             <label for="sh-inquiry-name">Full name</label>
-            <input id="sh-inquiry-name" name="fullName" autocomplete="name" maxlength="100" required>
+            <input id="sh-inquiry-name" name="name" autocomplete="name" maxlength="100" required>
           </div>
           <div class="sh-field">
             <label for="sh-inquiry-email">Email</label>
@@ -1734,15 +1734,15 @@
           </div>
           <div class="sh-field sh-field-wide">
             <label for="sh-inquiry-piece">Selected jewelry piece <span>(optional)</span></label>
-            <select id="sh-inquiry-piece" name="piece">
+            <select id="sh-inquiry-piece" name="jewelry_piece">
               <option value="">Choose a piece</option>
             </select>
           </div>
           <div class="sh-field sh-field-wide">
             <label for="sh-inquiry-message">Questions or message</label>
-            <textarea id="sh-inquiry-message" name="message" rows="4" maxlength="1500" required></textarea>
+            <textarea id="sh-inquiry-message" name="jewelry_inquiry_message" rows="4" maxlength="1500" required></textarea>
           </div>
-          <button class="sh-button" type="submit">Prepare email inquiry <span aria-hidden="true">→</span></button>
+          <button class="sh-button" type="submit">Send inquiry <span aria-hidden="true">→</span></button>
         </form>
       </div>
     </section>
@@ -1808,7 +1808,7 @@
     const contactHeading = site.querySelector('#sh-contact-heading');
     const collectionHeading = site.querySelector('#sh-collection-heading');
     const piece = site.querySelector('#sh-inquiry-piece');
-    const previewForm = site.querySelector('#sh-inquiry-preview');
+    const previewForm = site.querySelector('#shj-contact-form');
     const cardTemplate = site.querySelector('#sh-card-template');
     const filters = [...site.querySelectorAll('.sh-filter')];
     const navLinks = site.querySelectorAll('.sh-nav a');
@@ -1895,15 +1895,13 @@
     site.querySelector('#sh-catalogue-grid').append(...catalogueCards.map(entry => entry.card));
     site.querySelector('#sh-featured-grid').append(...featured.map(id => makeCard(products.get(id))));
 
-    if (piece) piece.append(...catalogue.map(product => new Option(product.name, product.slug)));
+    if (piece) piece.append(...catalogue.map(product => new Option(product.name, product.name)));
     if (previewForm) previewForm.addEventListener('submit', event => {
       event.preventDefault();
       if (!previewForm.reportValidity()) return;
-      const values = new FormData(previewForm);
-      const selected = catalogue.find(p=>p.slug===values.get('piece'));
-      const subject = selected ? 'Steady Heart inquiry — '+selected.name : 'Steady Heart Jewelry inquiry';
-      const body = 'Full name: '+values.get('fullName')+'\nEmail: '+values.get('email')+'\nPhone: '+(values.get('phone')||'Not provided')+'\nSelected piece: '+(selected?.name||'Not selected')+'\n\nMessage:\n'+values.get('message');
-      window.location.href='mailto:teamsteadylang@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+      // Keep the submit event available to HighLevel External Tracking.
+      const status = site.querySelector('#sh-form-status');
+      if (status) status.textContent = 'Submission attempted. If you need assistance, email teamsteadylang@gmail.com.';
     });
 
     const resultCount = site.querySelector('#sh-result-count');
@@ -2085,7 +2083,7 @@
       }else if(isContact){
         document.title='Contact Us | Steady Heart Jewelry';
         const id=hash.slice('#contact/'.length);
-        if(piece&&hash.startsWith('#contact/'))piece.value=productSlugs.has(id)?id:'';
+        if(piece&&hash.startsWith('#contact/'))piece.value=catalogue.find(p=>p.slug===id)?.name||'';
         else if(piece&&hash==='#contact')piece.value='';
         if(moveFocus)contactHeading.focus({preventScroll:true});
         window.scrollTo({top:0,behavior:'auto'});
@@ -2123,4 +2121,6 @@
   })();
 </script>
 
+<!-- HighLevel External Tracking -->
+<script src="https://link.msgsndr.com/js/external-tracking.js" data-tracking-id="tk_5ec94f846bd14af98fe0fe7c05b93a4b"></script>
 </body></html>
